@@ -146,3 +146,34 @@ test("reports include errors at their Markdown source line", () => {
     expect(calls).toBe(0);
   }
 });
+
+test("applies one ink style to note text, checkboxes, Mermaid, and embedded JSON", async () => {
+  const source = await Bun.file(new URL("../../examples/roast-output.md", import.meta.url)).text();
+  const diagram = JSON.stringify({ nodes: [{ name: "Record output", x: 12, y: 12 }] });
+  const page = [source, "![Output](note.diagram.json)", "- [x] File the record"].join("\n");
+  const loadDiagram = () => diagram;
+  const defaults = renderPageLines(page, { loadDiagram });
+  expect(new Set(defaults.map(({ color }) => color.name))).toEqual(new Set(["BLACK", "BLUE"]));
+
+  const pencil = renderPageLines(page, { loadDiagram, tool: "PENCIL_2", thickness: 2.7 });
+  const black = renderPageLines(page, { loadDiagram, color: "BLACK" });
+  expect(new Set(black.map(({ color }) => color.name))).toEqual(new Set(["BLACK"]));
+  expect(pencil).toHaveLength(defaults.length);
+  for (const [index, line] of pencil.entries()) {
+    const original = defaults[index]!;
+    expect(line.tool.name).toBe("PENCIL_2");
+    expect(line.color).toEqual(original.color);
+    expect(line.thicknessScale).toBeCloseTo(original.thicknessScale * 2, 10);
+    expect(line.points).toEqual(original.points.map((point) => ({ ...point, width: point.width * 2 })));
+  }
+});
+
+test.each([0, -1, Infinity, NaN])("rejects invalid page thickness %s", (thickness) => {
+  expect(() => renderPage("Notes", { thickness })).toThrow("Ink thickness must be a positive finite number.");
+});
+
+test("rejects a thickness that cannot fit in the native point format", () => {
+  expect(() => renderPage("Notes", { thickness: 100_000 })).toThrow(
+    "Ink thickness exceeds the reMarkable stroke width limit.",
+  );
+});

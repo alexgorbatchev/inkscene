@@ -1,5 +1,6 @@
-import type { Line } from "rmscene-ts";
-import { GLYPHS } from "./constants.ts";
+import { Pen, PenColor, type Line } from "rmscene-ts";
+import { DEFAULT_HAND_STYLE, GLYPHS } from "./constants.ts";
+import { INVALID_INK_THICKNESS, isDrawingTool, isInkColor, isInkThickness } from "./inkOptions.ts";
 import { layoutMermaidInk } from "./layoutMermaidInk.ts";
 import { layoutNotebookDiagram } from "./layoutNotebookDiagram.ts";
 import { renderArchitecturalText } from "./renderArchitecturalText.ts";
@@ -17,8 +18,9 @@ const TOP = 212;
 const BODY = createHandStyle({ capHeight: 22 });
 const TITLE = createHandStyle({ capHeight: 31 });
 const HEADING = createHandStyle({ capHeight: 25 });
+const MAX_POINT_WIDTH = 65535; // Native v6 scene line points store width as uint16.
 
-export function renderPageLines(source: string, options: IRenderPageOptions = {}): Line[] {
+function layoutPageLines(source: string, options: IRenderPageOptions): Line[] {
   const lines: Line[] = [];
   const rng = new SeededRng(42);
   let y = TOP;
@@ -116,6 +118,34 @@ export function renderPageLines(source: string, options: IRenderPageOptions = {}
   }
   if (!lines.length) throw new Error("Page is empty");
   return lines;
+}
+
+export function renderPageLines(source: string, options: IRenderPageOptions = {}): Line[] {
+  const { tool, color, thickness } = options;
+  if (tool !== undefined && !isDrawingTool(tool)) throw new Error(`Invalid drawing pen: ${tool}`);
+  if (color !== undefined && !isInkColor(color)) throw new Error(`Invalid ink color: ${color}`);
+  if (thickness !== undefined && !isInkThickness(thickness)) throw new Error(INVALID_INK_THICKNESS);
+
+  const lines = layoutPageLines(source, options);
+  const ratio = (thickness ?? DEFAULT_HAND_STYLE.thickness) / DEFAULT_HAND_STYLE.thickness;
+  if (tool === undefined && color === undefined && ratio === 1) return lines;
+
+  const nativeTool = tool === undefined ? undefined : { value: Pen[tool], name: tool };
+  const nativeColor = color === undefined ? undefined : { value: PenColor[color], name: color };
+  return lines.map((line) => ({
+    ...line,
+    tool: nativeTool ?? line.tool,
+    ...(nativeColor && { color: nativeColor, colorRgba: undefined }),
+    thicknessScale: line.thicknessScale * ratio,
+    points:
+      ratio === 1
+        ? line.points
+        : line.points.map((point) => {
+            const width = Math.max(1, Math.round(point.width * ratio));
+            if (width > MAX_POINT_WIDTH) throw new Error("Ink thickness exceeds the reMarkable stroke width limit.");
+            return { ...point, width };
+          }),
+  }));
 }
 
 export function renderPage(source: string, options?: IRenderPageOptions): Uint8Array {

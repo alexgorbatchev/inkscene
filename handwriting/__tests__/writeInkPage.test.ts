@@ -69,3 +69,51 @@ test("inkscene renders a diagram standalone or from Markdown next to the asset",
     await rm(directory, { recursive: true, force: true });
   }
 });
+
+test("CLI ink options reach the native strokes of a standalone JSON diagram", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "ink-page-style-"));
+  try {
+    const input = new URL("../../examples/coffee-lot.diagram.json", import.meta.url).pathname;
+    const output = join(directory, "styled.rm");
+    const result = Bun.spawnSync([
+      CLI,
+      "--pen",
+      "mechanical-pencil",
+      input,
+      output,
+      "--color=blue",
+      "--thickness",
+      "2.7",
+    ]);
+    expect(result.stderr.toString()).toBe("");
+    expect(result.exitCode).toBe(0);
+    const lines = (await nativeStrokes(output)).flatMap(({ item }) => (item.value ? [item.value] : []));
+    expect(lines.length).toBeGreaterThan(0);
+    expect(new Set(lines.map(({ tool }) => tool.name))).toEqual(new Set(["MECHANICAL_PENCIL_2"]));
+    expect(new Set(lines.map(({ color }) => color.name))).toEqual(new Set(["BLUE"]));
+    expect(lines[0]!.thicknessScale).toBeGreaterThan(2);
+    expect(lines[0]!.points[0]!.width).toBeGreaterThan(10);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test.each([
+  ["--pen", "name", "eraser", "use a drawing pen listed in --help"],
+  ["--color", "name", "octarine", "use an ink color listed in --help"],
+  ["--thickness", "number", "0", "Ink thickness must be a positive finite number."],
+])("rejects an invalid %s before creating output", async (flag, argument, value, message) => {
+  const directory = await mkdtemp(join(tmpdir(), "ink-page-style-"));
+  try {
+    const input = new URL("../../examples/field-notes.md", import.meta.url).pathname;
+    const output = join(directory, "styled.rm");
+    const result = Bun.spawnSync([CLI, input, output, flag, value]);
+    expect(result.exitCode).toBe(1);
+    expect(result.stderr.toString()).toBe(
+      `error: option '${flag} <${argument}>' argument '${value}' is invalid. ${message}\n`,
+    );
+    expect(await readdir(directory)).toEqual([]);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});

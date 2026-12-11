@@ -20,6 +20,7 @@
     "@mermaid-js/shared": "13.0.0-beta.2",
     "@resvg/resvg-js": "2.6.2",
     "@xmldom/xmldom": "0.9.12",
+    "commander": "15.1.0",
     "hachure-fill": "0.5.2",
     "mermaid": "13.0.0-beta.5",
     "points-on-path": "0.2.1",

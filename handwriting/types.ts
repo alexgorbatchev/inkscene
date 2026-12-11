@@ -8,6 +8,9 @@ export type HighlightTone = "green" | "yellow";
 export interface IRenderPageOptions {
   readonly format?: "markdown" | "diagram";
   readonly loadDiagram?: (path: string) => string;
+  readonly tool?: Exclude<PenName, "ERASER" | "ERASER_AREA">;
+  readonly color?: PenColorName;
+  readonly thickness?: number;
 }
 
 export interface IGlyphDef {

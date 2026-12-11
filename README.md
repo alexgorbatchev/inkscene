@@ -54,9 +54,32 @@ inkscene notes.md notes.rm
 
 A successful run writes `notes.rm`. Black is the default pen color for text, shapes, and diagrams. If an entry exceeds the page or contains a character the handwriting alphabet cannot draw, the command reports the source line.
 
-# Configuration
+# Options & Flags
 
-`inkscene SOURCE.md|SOURCE.diagram.json OUTPUT.rm` accepts two positional arguments. Adjust a diagram by editing the source and rendering to a fresh path.
+```sh
+inkscene notes.md pencil-notes.rm --pen pencil --color black --thickness 2.7
+```
+
+| Flag | Short | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `--pen <name>` | | `ballpoint` | Choose the native drawing tool for the whole page. Tools with two versions default to the newer one, or you can specify a suffix such as `pencil-1`. |
+| `--color <name>` | | Source colors | Use one ink color for every stroke, including Mermaid chart series. Use `black` for a fully monochrome page. |
+| `--thickness <number>` | | `1.35` | Set the base stroke thickness to a positive finite number. `2.7` doubles the default stroke widths and keeps the variation within each stroke. |
+| `--help` | `-h` | | List supported drawing tools and ink colors. |
+
+Pass the same options to a Markdown page or a standalone `.diagram.json` render. When you omit `--color`, the renderer keeps colors set in the source and colors it assigns to distinguish chart series.
+
+In Bun, `renderPage` returns native page bytes and `renderPageLines` returns editable stroke data. Both take the same options and use native tool and color names.
+
+```ts
+import { renderPage } from "inkscene";
+
+const page = renderPage("# Field notes\nCheck the gauge.", {
+  tool: "PENCIL_2",
+  color: "BLACK",
+  thickness: 2.7,
+});
+```
 
 # Mermaid diagrams
 

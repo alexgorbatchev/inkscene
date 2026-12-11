@@ -6,8 +6,8 @@ default:
 setup:
     bun install --frozen-lockfile
 
-run source output:
-    @bun handwriting/writeInkPage.ts "$1" "$2"
+run *args:
+    @bun handwriting/writeInkPage.ts "$@"
 
 # Regenerate the README gallery from its source examples.
 screenshots:
