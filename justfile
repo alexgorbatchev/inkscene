@@ -9,19 +9,23 @@ setup:
 run source output:
     @bun handwriting/writeInkPage.ts "$1" "$2"
 
+# Regenerate the README gallery from its source examples.
+screenshots:
+    bun scripts/renderScreenshots.ts
+
 check: ts-fmt-check ts-lint ts-typecheck ts-unused ts-test
 
-# Format TypeScript handwriting library.
+# Format TypeScript sources.
 ts-fmt:
-    bun run oxfmt handwriting/ unused.config.ts package.json tsconfig.json .oxlintrc.json .oxfmtrc.json
+    bun run oxfmt handwriting/ scripts/ unused.config.ts package.json tsconfig.json .oxlintrc.json .oxfmtrc.json
 
 # Check TypeScript formatting without modifying files.
 ts-fmt-check:
-    bun run oxfmt --check handwriting/ unused.config.ts package.json tsconfig.json .oxlintrc.json .oxfmtrc.json
+    bun run oxfmt --check handwriting/ scripts/ unused.config.ts package.json tsconfig.json .oxlintrc.json .oxfmtrc.json
 
-# Lint TypeScript handwriting library.
+# Lint TypeScript sources.
 ts-lint:
-    bun run oxlint --deny-warnings handwriting/ unused.config.ts
+    bun run oxlint --deny-warnings handwriting/ scripts/ unused.config.ts
 
 # Typecheck TypeScript handwriting library.
 ts-typecheck:

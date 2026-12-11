@@ -1,0 +1,28 @@
+{
+  "width": 860,
+  "height": 555,
+  "headings": [{ "x": 20, "y": 8, "text": "Print workshop", "detail": "From artwork to the signed edition" }],
+  "zones": [
+    { "x": 16, "y": 75, "width": 828, "height": 219, "label": "Prepress", "detail": "Check files before booking the press" },
+    { "x": 16, "y": 341, "width": 828, "height": 199, "label": "Press room", "detail": "Hold the run until the proof is signed" }
+  ],
+  "nodes": [
+    { "id": "artwork", "x": 45, "y": 125, "width": 166, "height": 68, "name": "Receive artwork", "lines": ["Check job sheet"] },
+    { "id": "ready", "x": 342, "y": 106, "width": 176, "height": 106, "kind": "decision", "name": "Files ready?" },
+    { "id": "queue", "x": 646, "y": 125, "width": 166, "height": 68, "name": "Queue the job", "lines": ["Reserve press time"] },
+    { "id": "fix", "x": 246, "y": 222, "width": 170, "height": 51, "name": "Correct artwork", "dashed": true },
+    { "id": "proof", "x": 646, "y": 391, "width": 166, "height": 68, "name": "Pull a proof", "lines": ["Check register"] },
+    { "id": "signed", "x": 342, "y": 372, "width": 176, "height": 106, "kind": "decision", "name": "Proof signed?" },
+    { "id": "print", "x": 45, "y": 391, "width": 166, "height": 68, "name": "Print edition", "lines": ["Log final count"], "doubleOutline": true }
+  ],
+  "arrows": [
+    { "from": "artwork", "to": "ready", "label": "Preflight" },
+    { "from": "ready", "to": "queue", "label": "Yes", "labelAt": [570, 123] },
+    { "from": "ready", "to": "fix", "label": "No", "labelAt": [328, 204] },
+    { "from": "fix", "to": "artwork", "path": "M246 248 Q148 254 128 193", "dashed": true, "label": "Recheck", "labelAt": [205, 237] },
+    { "from": "queue", "to": "proof", "path": "M729 193 C724 252 744 336 742 391", "label": "Job sheet", "labelAt": [753, 322], "labelAlign": "start" },
+    { "from": "proof", "to": "signed" },
+    { "from": "signed", "to": "print", "path": "M386 398.5 C348 396 301 425 211 425", "label": "Yes", "labelAt": [296, 407] },
+    { "from": "signed", "to": "proof", "path": "M474 451.5 C540 523 700 532 735 459", "dashed": true, "label": "Adjust and proof again", "labelAt": [603, 482] }
+  ]
+}

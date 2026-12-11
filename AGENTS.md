@@ -2,6 +2,7 @@
 
 - Run `just setup` to install the locked Bun dependencies. Run `just check` for formatting, lint, type checking, unused exports, and tests with coverage.
 - Run `just run notes.md notes.rm` to render [Markdown or positioned JSON](README.md#quick-start). Use a fresh output path. Keep the Markdown, Mermaid, and JSON entry points working without a planner checkout.
+- Run `just screenshots` after changing the renderer or a gallery example. Commit the updated previews with their source changes.
 - Retain the chart baseline patch while the pinned Mermaid version needs it. Test installation from a GitHub checkout with its frozen lockfile. Distribute the source through GitHub without publishing to npm.
 - For behavior changes, keep at least 90% function and line coverage. For appearance changes, inspect actual rendered output and obtain an independent visual review.
 

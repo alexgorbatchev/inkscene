@@ -1,0 +1,27 @@
+{
+  "width": 900,
+  "height": 480,
+  "headings": [{ "x": 20, "y": 8, "text": "Rain gauge network", "detail": "How hillside readings reach the river watch" }],
+  "zones": [
+    { "x": 16, "y": 80, "width": 222, "height": 322, "label": "Hillside", "detail": "Two measuring sites" },
+    { "x": 322, "y": 80, "width": 235, "height": 322, "label": "Valley station", "detail": "Local checks and storage" },
+    { "x": 646, "y": 80, "width": 238, "height": 322, "label": "River watch", "detail": "Forecast and response" }
+  ],
+  "nodes": [
+    { "id": "ridge", "x": 42, "y": 132, "width": 184, "height": 64, "name": "Ridge gauge", "lines": ["Upper catchment"] },
+    { "id": "creek", "x": 42, "y": 289, "width": 184, "height": 64, "name": "Creek gauge", "lines": ["Lower catchment"] },
+    { "id": "relay", "x": 349, "y": 132, "width": 181, "height": 64, "name": "Radio relay", "lines": ["Match timestamps"] },
+    { "id": "buffer", "x": 349, "y": 289, "width": 181, "height": 64, "name": "Local archive", "lines": ["Keep raw readings"] },
+    { "id": "desk", "x": 673, "y": 132, "width": 184, "height": 64, "name": "Forecast desk", "lines": ["Watch river levels"] },
+    { "id": "alert", "x": 673, "y": 289, "width": 184, "height": 64, "name": "Issue alert", "lines": ["Send to field crew"], "doubleOutline": true }
+  ],
+  "arrows": [
+    { "from": "ridge", "to": "relay", "label": "Radio" },
+    { "from": "creek", "to": "relay", "path": "M226 317 C290 319 270 180 349 178", "label": "Radio", "labelAt": [264, 245] },
+    { "from": "relay", "to": "desk", "twoWay": true, "label": "Sync" },
+    { "from": "relay", "to": "buffer", "label": "Store" },
+    { "from": "buffer", "to": "desk", "path": "M530 320 C597 321 607 180 673 181", "dashed": true, "label": "Backfill", "labelAt": [593, 288], "labelAlign": "start" },
+    { "from": "desk", "to": "alert", "label": "If rising" },
+    { "from": "alert", "to": "creek", "path": "M765 353 C764 448 669 450 596 450 H288 C183 450 133 423 133 353", "dashed": true, "label": "Verify readings on site", "labelAt": [444, 439] }
+  ]
+}

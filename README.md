@@ -6,6 +6,8 @@
 - **Renders diagrams inline.** Use Mermaid for automatic layout and JSON when you want to place the shapes yourself.
 - **Runs locally.** Render a page from local inputs and installed dependencies.
 
+[See rendered examples](#gallery).
+
 # How It Works
 
 - Pass a Markdown or `.diagram.json` file and a new `.rm` output path.
@@ -117,6 +119,48 @@ Coordinates start at the canvas's upper left. Cards default to 160 units wide, w
 | Arrow labels | Set `label` for automatic placement, or set `labelAt` to a canvas point and `labelAlign` to `start`, `middle`, or `end`. |
 
 For layouts generated in TypeScript, `layoutNotebookDiagram(scene, left, top, width)` accepts a typed `NotebookDiagramSource` object and returns native strokes and their drawing height. Import both from `inkscene` when using the library from Bun. The same object can be saved as JSON for use in Markdown.
+
+# Gallery
+
+These previews show the ink from the generated reMarkable pages. Open the source below each image to render it yourself.
+
+### Field notes
+
+![Handwritten tide pool survey with headings, checkboxes, and a bulleted list](examples/screenshots/field-notes.png)
+
+[Markdown source](examples/field-notes.md)
+
+### Site access
+
+![A hand-drawn decision diamond sends two curved arrows to Start survey and Call ranger](examples/screenshots/access-check.png)
+
+[Mermaid flowchart source](examples/access-check.md)
+
+### Weekly roast output
+
+![Black hatched bars for bags packed and a blue line with crosses for the daily target](examples/screenshots/roast-output.png)
+
+[Mermaid chart source](examples/roast-output.md)
+
+### Coffee lot handoff
+
+![Two grouped areas connect the lot record, sample roast, and decision to release the lot or request a fresh sample](examples/screenshots/coffee-lot.png)
+
+[Positioned JSON source](examples/coffee-lot.diagram.json)
+
+### Print workshop
+
+![Two workshop lanes with decisions, a proofing loop, and a double-outlined final print step](examples/screenshots/print-workshop.png)
+
+[Positioned JSON source](examples/print-workshop.diagram.json)
+
+### Rain gauge network
+
+![Three station groups connected by radio links, two-way sync, and a dashed field verification route](examples/screenshots/rain-gauge-network.png)
+
+[Positioned JSON source](examples/rain-gauge-network.diagram.json) · [Inline Markdown example](examples/network-walkthrough.md)
+
+![The rain gauge diagram between a handwritten field note and a follow-up checkbox](examples/screenshots/network-walkthrough.png)
 
 # License
 

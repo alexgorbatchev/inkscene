@@ -14,5 +14,5 @@
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["handwriting/**/*.ts"]
+  "include": ["handwriting/**/*.ts", "scripts/**/*.ts"]
 }
