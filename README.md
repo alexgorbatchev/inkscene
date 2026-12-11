@@ -163,7 +163,7 @@ These previews show the ink from the generated reMarkable pages. Open the source
 
 ### Weekly roast output
 
-![Black hatched bars for bags packed and a blue line with crosses for the daily target](examples/screenshots/roast-output.png)
+![Hatched bars for bags packed and a line with crosses for the daily target, all in black ink](examples/screenshots/roast-output.png)
 
 [Mermaid chart source](examples/roast-output.md)
 
