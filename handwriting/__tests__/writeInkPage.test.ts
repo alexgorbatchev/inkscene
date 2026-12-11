@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { expect, test } from "bun:test";
 import { readBlocks } from "rmscene-ts";
+import { renderPage } from "../index.ts";
 
 const CLI = new URL("../writeInkPage.ts", import.meta.url).pathname;
 
@@ -98,10 +99,30 @@ test("CLI ink options reach the native strokes of a standalone JSON diagram", as
   }
 });
 
+test("CLI thickness names select the same weights as the page API", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "ink-page-thickness-"));
+  try {
+    const input = join(directory, "notes.md");
+    const source = "Write the notes.";
+    await Bun.write(input, source);
+    for (const thickness of ["thin", "medium", "thick"] as const) {
+      const output = join(directory, `${thickness}.rm`);
+      const result = Bun.spawnSync([CLI, input, output, "--thickness", thickness]);
+      expect(result.stderr.toString()).toBe("");
+      expect(result.exitCode).toBe(0);
+      const expected = readBlocks(renderPage(source, { thickness })).filter((block) => block.kind === "sceneLineItem");
+      expect(await nativeStrokes(output)).toEqual(expected);
+    }
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
 test.each([
   ["--pen", "name", "eraser", "use a drawing pen listed in --help"],
   ["--color", "name", "octarine", "use an ink color listed in --help"],
-  ["--thickness", "number", "0", "Ink thickness must be a positive finite number."],
+  ["--thickness", "size", "0", "Ink thickness must be thin, medium, thick, or a positive finite number."],
+  ["--thickness", "size", "wide", "Ink thickness must be thin, medium, thick, or a positive finite number."],
 ])("rejects an invalid %s before creating output", async (flag, argument, value, message) => {
   const directory = await mkdtemp(join(tmpdir(), "ink-page-style-"));
   try {

@@ -4,13 +4,14 @@ export type Point2D = readonly [number, number];
 export type Stroke2D = readonly Point2D[];
 export type CheckboxMarkKind = "filled" | "outline" | "x";
 export type HighlightTone = "green" | "yellow";
+export type InkThicknessPreset = "thin" | "medium" | "thick";
 
 export interface IRenderPageOptions {
   readonly format?: "markdown" | "diagram";
   readonly loadDiagram?: (path: string) => string;
   readonly tool?: Exclude<PenName, "ERASER" | "ERASER_AREA">;
   readonly color?: PenColorName;
-  readonly thickness?: number;
+  readonly thickness?: InkThicknessPreset | number;
 }
 
 export interface IGlyphDef {

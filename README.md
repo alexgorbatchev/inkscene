@@ -57,17 +57,19 @@ A successful run writes `notes.rm`. Black is the default pen color for text, sha
 # Options & Flags
 
 ```sh
-inkscene notes.md pencil-notes.rm --pen pencil --color black --thickness 2.7
+inkscene notes.md pencil-notes.rm --pen pencil --color black --thickness thick
 ```
 
 | Flag | Short | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `--pen <name>` | | `ballpoint` | Choose the native drawing tool for the whole page. Tools with two versions default to the newer one, or you can specify a suffix such as `pencil-1`. |
 | `--color <name>` | | Source colors | Use one ink color for every stroke, including Mermaid chart series. Use `black` for a fully monochrome page. |
-| `--thickness <number>` | | `1.35` | Set the base stroke thickness to a positive finite number. `2.7` doubles the default stroke widths and keeps the variation within each stroke. |
+| `--thickness <size>` | | `medium` | Choose `thin`, `medium`, or `thick`, or supply a positive finite number for a custom base thickness. |
 | `--help` | `-h` | | List supported drawing tools and ink colors. |
 
 Pass the same options to a Markdown page or a standalone `.diagram.json` render. When you omit `--color`, the renderer keeps colors set in the source and colors it assigns to distinguish chart series.
+
+The thickness names follow the reMarkable toolbar. In InkScene, `medium` uses the default base thickness of `1.35`. `thin` uses half that width, and `thick` uses one and a half times that width. The presets scale the generated strokes for the selected pen. The tablet's own pens have their own width and pressure behavior.
 
 In Bun, `renderPage` returns native page bytes and `renderPageLines` returns editable stroke data. Both take the same options and use native tool and color names.
 
@@ -77,7 +79,7 @@ import { renderPage } from "inkscene";
 const page = renderPage("# Field notes\nCheck the gauge.", {
   tool: "PENCIL_2",
   color: "BLACK",
-  thickness: 2.7,
+  thickness: "thick",
 });
 ```
 

@@ -1,6 +1,6 @@
 import { Pen, PenColor, type Line } from "rmscene-ts";
-import { DEFAULT_HAND_STYLE, GLYPHS } from "./constants.ts";
-import { INVALID_INK_THICKNESS, isDrawingTool, isInkColor, isInkThickness } from "./inkOptions.ts";
+import { GLYPHS } from "./constants.ts";
+import { isDrawingTool, isInkColor, resolveInkThicknessRatio } from "./inkOptions.ts";
 import { layoutMermaidInk } from "./layoutMermaidInk.ts";
 import { layoutNotebookDiagram } from "./layoutNotebookDiagram.ts";
 import { renderArchitecturalText } from "./renderArchitecturalText.ts";
@@ -124,10 +124,8 @@ export function renderPageLines(source: string, options: IRenderPageOptions = {}
   const { tool, color, thickness } = options;
   if (tool !== undefined && !isDrawingTool(tool)) throw new Error(`Invalid drawing pen: ${tool}`);
   if (color !== undefined && !isInkColor(color)) throw new Error(`Invalid ink color: ${color}`);
-  if (thickness !== undefined && !isInkThickness(thickness)) throw new Error(INVALID_INK_THICKNESS);
-
+  const ratio = resolveInkThicknessRatio(thickness);
   const lines = layoutPageLines(source, options);
-  const ratio = (thickness ?? DEFAULT_HAND_STYLE.thickness) / DEFAULT_HAND_STYLE.thickness;
   if (tool === undefined && color === undefined && ratio === 1) return lines;
 
   const nativeTool = tool === undefined ? undefined : { value: Pen[tool], name: tool };

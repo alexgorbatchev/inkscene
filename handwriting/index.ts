@@ -29,6 +29,7 @@ export type {
   ILayerSpec,
   ILineSketchOptions,
   IMergeLayerOptions,
+  InkThicknessPreset,
   IRenderPageOptions,
   IRenderTextOptions,
   IRenderTextResult,

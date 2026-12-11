@@ -4,8 +4,14 @@ import { readFileSync } from "node:fs";
 import { link, mkdtemp, rm } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { PenColor } from "rmscene-ts";
-import { INVALID_INK_THICKNESS, isDrawingTool, isInkColor, isInkThickness } from "./inkOptions.ts";
-import { DEFAULT_HAND_STYLE, renderPage, type IRenderPageOptions } from "./index.ts";
+import {
+  INVALID_INK_THICKNESS,
+  isDrawingTool,
+  isInkColor,
+  isInkThickness,
+  isInkThicknessPreset,
+} from "./inkOptions.ts";
+import { renderPage, type IRenderPageOptions } from "./index.ts";
 
 interface ICommandOptions {
   readonly pen?: IRenderPageOptions["tool"];
@@ -54,7 +60,9 @@ const cli = new Command()
     if (isInkColor(color)) return color;
     throw new InvalidArgumentError("use an ink color listed in --help");
   })
-  .option("--thickness <number>", `base stroke thickness (default: ${DEFAULT_HAND_STYLE.thickness})`, (value) => {
+  .option("--thickness <size>", "thin, medium (default), thick, or a positive number", (value) => {
+    const preset = value.trim().toLowerCase();
+    if (isInkThicknessPreset(preset)) return preset;
     const thickness = Number(value);
     if (isInkThickness(thickness)) return thickness;
     throw new InvalidArgumentError(INVALID_INK_THICKNESS);
@@ -67,7 +75,7 @@ Drawing pens:
   highlighter, calligraphy, shader
 
 Ink colors:
-  ${Object.keys(PenColor).slice(0, 8).join(", ").toLowerCase()}
+  ${Object.keys(PenColor).slice(0, 8).join(", ").toLowerCase()},
   ${Object.keys(PenColor).slice(8).join(", ").toLowerCase().replaceAll("_", "-")}
 `,
   )

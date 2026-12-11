@@ -168,8 +168,27 @@ test("applies one ink style to note text, checkboxes, Mermaid, and embedded JSON
   }
 });
 
+test.each([
+  ["thin", 0.5],
+  ["medium", 1],
+  ["thick", 1.5],
+] as const)("scales thickness and native point widths for the %s preset", (thickness, ratio) => {
+  const source = "# Notes\n```mermaid\nflowchart LR\n A[Plan] --> B[Write]\n```";
+  const original = renderPageLines(source);
+  const styled = renderPageLines(source, { thickness });
+  expect(styled).toEqual(
+    original.map((line) => ({
+      ...line,
+      thicknessScale: line.thicknessScale * ratio,
+      points: line.points.map((point) => ({ ...point, width: Math.round(point.width * ratio) })),
+    })),
+  );
+});
+
 test.each([0, -1, Infinity, NaN])("rejects invalid page thickness %s", (thickness) => {
-  expect(() => renderPage("Notes", { thickness })).toThrow("Ink thickness must be a positive finite number.");
+  expect(() => renderPage("Notes", { thickness })).toThrow(
+    "Ink thickness must be thin, medium, thick, or a positive finite number.",
+  );
 });
 
 test("rejects a thickness that cannot fit in the native point format", () => {
