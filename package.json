@@ -36,7 +36,7 @@
     "@types/bun": "latest",
     "oxfmt": "latest",
     "oxlint": "latest",
-    "ts-unused": "latest",
+    "ts-unused": "github:alexgorbatchev/ts-unused#bc2dd4ea1c57c79e5e4894d939779ba009ec3228",
     "typescript": "^5.9.0"
   },
   "patchedDependencies": {

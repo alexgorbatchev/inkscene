@@ -25,7 +25,7 @@
         "@types/bun": "latest",
         "oxfmt": "latest",
         "oxlint": "latest",
-        "ts-unused": "latest",
+        "ts-unused": "github:alexgorbatchev/ts-unused#bc2dd4ea1c57c79e5e4894d939779ba009ec3228",
         "typescript": "^5.9.0",
       },
     },
@@ -296,7 +296,7 @@
 
     "transformation-matrix": ["transformation-matrix@3.1.0", "", {}, "sha512-oYubRWTi2tYFHAL2J8DLvPIqIYcYZ0fSOi2vmSy042Ho4jBW2ce6VP7QfD44t65WQz6bw5w1Pk22J7lcUpaTKA=="],
 
-    "ts-unused": ["ts-unused@5.1.0", "", { "dependencies": { "typescript": "7.1.0-beta", "yargs": "18.2.0" }, "bin": { "ts-unused": "dist/cli.js" } }, "sha512-DjpChY4nC9QJbHOy+sbgflkJOrGOn69QxZa2BJtusXBctZIanDkzpnA3oSJ3LyR55LBZrPIUbJou1qNksi0Imw=="],
+    "ts-unused": ["ts-unused@github:alexgorbatchev/ts-unused#bc2dd4e", { "dependencies": { "typescript": "7.1.0-beta", "yargs": "18.2.0" }, "bin": { "ts-unused": "dist/cli.js" } }, "alexgorbatchev-ts-unused-bc2dd4e", "sha512-IHNmLvjsMAC+8KxCVXx+eZhnzvGLVtHX0DaCocIzJMGDjOz0jn7wY+GnhZRY/4PjCWXjR+eQSVkDu7XlBKT/YQ=="],
 
     "typescript": ["typescript@5.9.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="],
 
