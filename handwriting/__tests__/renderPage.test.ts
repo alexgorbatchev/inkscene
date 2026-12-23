@@ -147,8 +147,23 @@ test("reports include errors at their Markdown source line", () => {
   }
 });
 
-test("applies one ink style to note text, checkboxes, Mermaid, and embedded JSON", async () => {
-  const source = await Bun.file(new URL("../../examples/roast-output.md", import.meta.url)).text();
+test("applies one ink style to note text, checkboxes, Mermaid, and embedded JSON", () => {
+  const source = `# Weekly output
+
+\`\`\`mermaid
+---
+config:
+  themeVariables:
+    xyChart:
+      plotColorPalette: "#202020, #315d83"
+---
+xychart-beta
+  x-axis [Mon, Tue, Wed]
+  y-axis "Bags" 0 --> 80
+  bar [38, 55, 46]
+  line [43, 61, 54]
+\`\`\`
+`;
   const diagram = JSON.stringify({ nodes: [{ name: "Record output", x: 12, y: 12 }] });
   const page = [source, "![Output](note.diagram.json)", "- [x] File the record"].join("\n");
   const loadDiagram = () => diagram;
