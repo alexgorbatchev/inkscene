@@ -1,8 +1,13 @@
-import type { FlowModel } from "@mermaid-js/diagram-flowchart";
-import type { SankeyModel } from "@mermaid-js/diagram-sankey";
-import type { SequenceLayout } from "@mermaid-js/diagram-sequence";
-import type { XyChartModel } from "@mermaid-js/diagram-xychart";
+import type { flowchart } from "@mermaid-js/diagram-flowchart";
+import type { sankey } from "@mermaid-js/diagram-sankey";
+import type { sequence } from "@mermaid-js/diagram-sequence";
+import type { xychart } from "@mermaid-js/diagram-xychart";
 import type { MermaidConfig, Prepared } from "mermaid";
+
+type FlowModel = Parameters<typeof flowchart.layout>[0];
+type SankeyModel = Parameters<typeof sankey.layout>[0];
+type SequenceLayout = ReturnType<typeof sequence.layout>;
+type XyChartModel = Parameters<typeof xychart.layout>[0];
 
 const SERIES_INKS = ["#202020", "#748aa1", "#386959", "#ab4030"];
 // The widest sequence heads reach 10 SVG units into the shaft. A number badge has radius 12 plus 2 padding.
@@ -46,16 +51,23 @@ function inkDefaults({ diagramType, parse, config }: Prepared): MermaidConfig {
       };
     case "c4":
       return {
-        c4: Object.fromEntries(
-          Object.keys(config.c4 ?? {})
-            .filter((key) => key.endsWith("_bg_color") || key.endsWith("_border_color"))
-            .map((key) => [key, key.endsWith("_bg_color") ? "#eee" : "#202020"]),
-        ),
-        themeVariables: Object.fromEntries(
-          ["Person", "SoftwareSystem", "Container", "Component"].flatMap((kind) =>
-            ["Color", "Border"].map((role) => [`c4${kind}${role}`, "#202020"]),
+        themeVariables: {
+          ...Object.fromEntries(
+            ["Person", "System", "Container", "Component"].flatMap((kind) =>
+              ["", "External"].flatMap((prefix) => [
+                [`c4${prefix}${kind}BgColor`, "#eee"],
+                [`c4${prefix}${kind}BorderColor`, "#202020"],
+              ]),
+            ),
           ),
-        ),
+          c4ElementTextColor: "#202020",
+          c4ElementAltTextColor: "#fff",
+          ...Object.fromEntries(
+            ["Person", "SoftwareSystem", "Container", "Component"].flatMap((kind) =>
+              ["Color", "Border"].map((role) => [`c4${kind}${role}`, "#202020"]),
+            ),
+          ),
+        },
       };
     case "sankey": {
       const { nodes, links } = parse.model as SankeyModel;
@@ -100,8 +112,9 @@ async function renderFromStdin(): Promise<void> {
   const defaults = inkDefaults(prepared);
   const sequence = prepared.config.sequence;
   if (prepared.diagramType === "sequence" && sequence?.boxMargin === undefined && sequence?.wrapPadding === undefined) {
-    await renderer.registerExternalDiagrams([
+    await renderer.registerPlugins([
       {
+        kind: "extension",
         id: "notebook-sequence-labels",
         postLayout(laid) {
           if (laid.kind !== "custom" || laid.diagram !== "sequence") return laid;

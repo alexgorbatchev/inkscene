@@ -32,6 +32,11 @@ test.each([
   expect(diagramPens(source)).toEqual(new Set(["BLACK"]));
 });
 
+test("honors an explicit C4 border color over the notebook defaults", () => {
+  const source = '---\nconfig:\n  c4:\n    system_border_color: "#d00"\n---\nC4Context\nSystem(a, "Library")';
+  expect(diagramPens(source)).toEqual(new Set(["BLACK", "RED"]));
+});
+
 test("gives only flowchart nodes marked double-outline a second outline", () => {
   const source = "flowchart LR\n A[One] --> B[Two]";
   const plain = draw(source);

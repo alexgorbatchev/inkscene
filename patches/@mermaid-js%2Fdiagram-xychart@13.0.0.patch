@@ -1,10 +1,10 @@
 diff --git a/dist/layout/walk.js b/dist/layout/walk.js
-index 6ba9f79df7c24b455e9eb522585054624f690421..1c94bced7f9e3b0bdb907178a1a1f35d09106245 100644
+index ad21d845ae14af6518f47397db31c0877f1b07fb..9b6ce52e61ef305e89fd2ed4027ead2aa5065ecb 100644
 --- a/dist/layout/walk.js
 +++ b/dist/layout/walk.js
-@@ -6,7 +6,7 @@ import { textBounds } from "./text.js";
- /** `v` held inside `[a, b]`, either way round. */
- export const clamp = (v, a, b) => Math.min(Math.max(v, Math.min(a, b)), Math.max(a, b));
+@@ -9,7 +9,7 @@ export const clamp = (v, a, b) => Math.min(Math.max(v, Math.min(a, b)), Math.max
+ /** Bound axis domains and values before scaling, including numbers too large for a double. */
+ export const finiteValue = (v) => clamp(v, -XYCHART_METRICS.valueLimit, XYCHART_METRICS.valueLimit);
  /** Whether a linear axis domain spans zero so bars grow from zero (D857, #1374). */
 -export const spansZero = (domain) => domain !== undefined && Math.min(domain[0], domain[1]) < 0 && Math.max(domain[0], domain[1]) >= 0;
 +export const spansZero = (domain) => domain !== undefined && domain[0] !== domain[1] && Math.min(domain[0], domain[1]) <= 0 && Math.max(domain[0], domain[1]) >= 0;
